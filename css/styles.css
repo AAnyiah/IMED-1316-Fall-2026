@@ -1,17 +1,455 @@
+
+/* Google Fonts - retain existing font imports */
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
 
 @import url('global.css');
 
-body {
-    background-color: var(--primaryColor);
-    color: #ffffff;
+
+/* ========================================
+   COLOR PALETTE
+======================================== */
+
+:root {
+    --primaryColor: #FFF0A8;
+    --secondaryColor: #E92732;
+    --accentColor: #57320D;
+
+    --vanillaCream: #FFFDF2;
+    --goldenAccent: #E8C95E;
+    --softYellow: #FFF7D1;
+    --chocolateBrown: #57320D;
+    --crumbRed: #E92732;
 }
 
 
+/* ========================================
+   GENERAL PAGE STYLING
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--vanillaCream);
+    color: var(--chocolateBrown);
+
+    font-family: "Bricolage Grotesque", sans-serif;
+
+    line-height: 1.7;
+    margin: 0;
+}
+
+main {
+    overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: var(--chocolateBrown);
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+p {
+    margin-bottom: 1.25rem;
+}
+
+a {
+    color: var(--crumbRed);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--chocolateBrown);
+}
+
+
+/* ========================================
+   NAVIGATION BAR
+======================================== */
+
+header,
+header-component {
+    display: block;
+}
+
+.navbar {
+    background-color: var(--primaryColor) !important;
+    padding: 1rem 2rem;
+    border-bottom: 2px solid var(--goldenAccent);
+}
+
+.navbar-brand {
+    color: var(--chocolateBrown) !important;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.navbar .nav-link {
+    color: var(--chocolateBrown) !important;
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--crumbRed) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--chocolateBrown);
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem var(--goldenAccent);
+}
+
+.dropdown-menu {
+    background-color: var(--vanillaCream);
+    border: 1px solid var(--goldenAccent);
+}
+
+.dropdown-item {
+    color: var(--chocolateBrown);
+}
+
+.dropdown-item:hover {
+    background-color: var(--primaryColor);
+    color: var(--crumbRed);
+}
+
+
+/* ========================================
+   CAROUSEL / HERO SECTION
+======================================== */
+
+.carousel {
+    background-color: var(--accentColor);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.carousel-caption {
+    background-color: rgba(87, 50, 13, 0.82);
+    border-radius: 15px;
+    padding: 1.25rem;
+    bottom: 3rem;
+}
+
+.carousel-caption h2,
+.carousel-caption h5 {
+    color: var(--primaryColor);
+}
+
+.carousel-caption p {
+    color: var(--vanillaCream);
+    margin-bottom: 0;
+}
+
+.carousel-indicators button {
+    background-color: var(--goldenAccent);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: none;
+}
+
+
+/* ========================================
+   FONT AWESOME ICON NAVIGATION
+======================================== */
+
+.blinn-fa-container {
+    background-color: var(--primaryColor);
+    padding: 2.5rem 1rem;
+
+    border-top: 3px solid var(--goldenAccent);
+    border-bottom: 3px solid var(--goldenAccent);
+}
+
+.blinn-fa-container .row {
+    align-items: center;
+}
+
+.blinn-fa-container .col {
+    padding: 1rem;
+}
+
+.blinn-fa-container a {
+    display: inline-block;
+    margin-top: 0.5rem;
+
+    color: var(--chocolateBrown);
+    font-weight: 700;
+
+    transition: color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.blinn-fa-container a:hover {
+    color: var(--crumbRed);
+    transform: translateY(-3px);
+}
+
+.blinn-fa-icon {
+    font-size: 2.25rem;
+    color: var(--crumbRed);
+    margin-bottom: 0.5rem;
+}
+
+
+/* ========================================
+   INTRODUCTION / ABOUT SECTION
+======================================== */
+
+.paragraph-one {
+    background-color: var(--vanillaCream);
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.paragraph-one h2 {
+    margin-bottom: 1.5rem;
+}
+
+.paragraph-one p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.paragraph-one-img {
+    width: 38%;
+    max-width: 400px;
+
+    float: left;
+
+    margin: 0 2rem 1.25rem 0;
+
+    border-radius: 18px;
+    border: 5px solid var(--primaryColor);
+
+    box-shadow: 6px 6px 0 var(--goldenAccent);
+}
+
+
+/* ========================================
+   FEATURED BAKING / PORTRAIT CARDS
+======================================== */
+
+.headshots,
+#menu {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.headshots .row,
+#menu .row {
+    align-items: stretch;
+}
+
+.cropped {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 18px;
+    border: 5px solid var(--primaryColor);
+
+    box-shadow: 5px 5px 0 var(--goldenAccent);
+}
+
+blockquote {
+    background-color: var(--softYellow);
+
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+
+    border-left: 5px solid var(--crumbRed);
+    border-radius: 0 15px 15px 0;
+
+    color: var(--chocolateBrown);
+}
+
+blockquote h3 {
+    color: var(--crumbRed);
+    margin-bottom: 0.75rem;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 1rem;
+
+    font-weight: 700;
+    font-style: normal;
+    color: var(--crumbRed);
+}
+
+
+/* ========================================
+   PRICING / INFORMATION SECTION
+======================================== */
+
+#pricing {
+    background-color: var(--primaryColor);
+
+    padding: 4rem 1.5rem;
+    margin-bottom: 3rem;
+
+    border-radius: 20px;
+}
+
+#pricing h2 {
+    color: var(--crumbRed);
+}
+
+#pricing p {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn-primary {
+    background-color: var(--crumbRed);
+    border-color: var(--crumbRed);
+    color: var(--vanillaCream);
+}
+
+.btn-primary:hover {
+    background-color: var(--chocolateBrown);
+    border-color: var(--chocolateBrown);
+}
+
+.btn-outline-success {
+    color: var(--chocolateBrown);
+    border-color: var(--chocolateBrown);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--crumbRed);
+    border-color: var(--crumbRed);
+    color: white;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer,
+footer-component {
+    display: block;
+}
+
+footer,
+footer-component > * {
+    background-color: var(--chocolateBrown);
+    color: var(--vanillaCream);
+}
+
+footer a,
+footer-component a {
+    color: var(--primaryColor);
+}
+
+footer a:hover,
+footer-component a:hover {
+    color: var(--crumbRed);
+}
+
+
+/* ========================================
+   EXISTING FONT STYLING
+======================================== */
 
 .montserrat-imed {
     font-family: "Montserrat", sans-serif;
     font-optical-sizing: auto;
     font-weight: bold;
     font-style: normal;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .carousel-item img {
+        height: 300px;
+    }
+
+    .carousel-caption {
+        bottom: 1rem;
+        padding: 0.75rem;
+    }
+
+    .carousel-caption h2 {
+        font-size: 1.25rem;
+    }
+
+    .carousel-caption p {
+        font-size: 0.85rem;
+    }
+
+    .blinn-fa-icon {
+        font-size: 1.8rem;
+    }
+
+    .paragraph-one-img {
+        width: 45%;
+        margin: 0 1rem 1rem 0;
+    }
+
+    .paragraph-one p {
+        font-size: 1rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .carousel-item img {
+        height: 230px;
+    }
+
+    .paragraph-one-img {
+        width: 100%;
+        max-width: 100%;
+        float: none;
+        margin: 0 0 1.5rem 0;
+    }
+
+    .blinn-fa-container {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .blinn-fa-icon {
+        font-size: 1.6rem;
+    }
+
 }
