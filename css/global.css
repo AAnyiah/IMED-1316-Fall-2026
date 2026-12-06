@@ -1,17 +1,18 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
-/* Color Palette */
+/*
+60 of #F2E1AC
+30 of #733D0E
+10 of #F22929
+*/
 
 :root {
-    /* Primary: 60% */
+
+    /* var(--primaryColor) */
     --primaryColor: #F2E1AC;
 
-    /* Secondary: 30% */
+    /* var(--secondaryColor) */
     --secondaryColor: #733D0E;
 
-    /* Accent: 10% */
+    /* var(--accentColor) */
     --accentColor: #F22929;
 
-    --fontFamily: "Montserrat", serif;
 }
